@@ -116,12 +116,27 @@ To change colors, geometry, or copy, edit the generator and re-run — never edi
 ## The reading page (generated)
 
 `reading/index.html` is produced by [`scripts/gen_reading.py`](scripts/gen_reading.py)
-from `data/reading/storygraph_export.csv` (a StoryGraph account export; replace
-the file wholesale and re-run):
+from `data/reading/books.csv`:
 
 ```bash
 python3 scripts/gen_reading.py
 ```
+
+`books.csv` is the **master copy** of the reading log. It began as a StoryGraph
+export and keeps that export's exact header, so it can still be imported
+elsewhere, but it is no longer replaced by one: append new books at the bottom
+and never overwrite the file. For a new row:
+
+- `Title`, `Authors`, `Contributors` — names comma-separated, contributors with
+  their role, e.g. `Olga Meerson (Translator)`.
+- `ISBN/UID` — the ISBN-13 of the edition read, digits only. Blank if unknown;
+  never guess one, as every edition has its own.
+- `Format` — `hardcover`, `paperback`, `digital` or `audio`.
+- `Read Status` `read`, `Read Count` `1`, `Owned?` `No`.
+- `Date Added`, `Last Date Read`, `Dates Read` — `YYYY/MM/DD`. The page only
+  shows rows that have a `Last Date Read`.
+- `Star Rating` — `1.0` to `5.0`, or blank. The page marks only `5.0`.
+- Leave the other columns blank.
 
 One small square per book, in finish order, grouped into a block per year
 (newest on top), wrapping at a fixed number per row so no row spans the page.

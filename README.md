@@ -28,15 +28,14 @@ python3 scripts/gen_coffee.py
 
 ## Regenerating the reading page
 
-`reading/index.html` is built from a StoryGraph export. To update, replace the
-export and re-run:
+`reading/index.html` is built from `data/reading/books.csv`, the master copy of
+the reading log. To update, append a row and re-run:
 
 ```bash
 python3 scripts/gen_reading.py
 ```
 
-Export from StoryGraph (Manage Account → Export), then save it over
-`data/reading/storygraph_export.csv`.
+The columns are described in `CLAUDE.md`.
 
 ## Regenerating the workouts page
 

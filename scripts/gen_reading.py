@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate reading/index.html from the StoryGraph export in data/reading/.
+"""Generate reading/index.html from the reading log in data/reading/.
 
 A book mosaic: one small square per book, in the order they were finished,
 grouped into a block per year (newest on top). Each year's books wrap at a fixed
@@ -18,11 +18,11 @@ author, month) on hover with no JavaScript. Only the wide layout gets them --
 the narrow layout is for touch screens, where there is no hover.
 
 The page is pre-rendered (both SVGs are baked into the HTML) so it works with no
-JavaScript and no build step. Re-run after updating the export:
+JavaScript and no build step. Re-run after updating the log:
 
     python3 scripts/gen_reading.py
 
-It reads:  data/reading/storygraph_export.csv
+It reads:  data/reading/books.csv
 and writes: reading/index.html  (served at /reading)
 
 The directory-plus-index layout matches workouts/ -- it yields the clean
@@ -34,7 +34,7 @@ import datetime as dt
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "data", "reading", "storygraph_export.csv")
+SRC = os.path.join(ROOT, "data", "reading", "books.csv")
 OUT = os.path.join(ROOT, "reading", "index.html")
 
 # --- geometry (SVG user units; each SVG scales to its container via viewBox) ---
