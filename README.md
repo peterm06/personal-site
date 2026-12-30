@@ -4,15 +4,14 @@ My personal site, built with help from Claude.
 
 ## Pages
 
-- `index.html` — landing page (`/`): name, profile links,
-  and teasers linking to the workouts, reading and coffee pages
-- `workouts/index.html` — fitness calendar (`/workouts/`). **Generated — do not
-  hand-edit.**
-- `reading/index.html` — book mosaic (`/reading/`). **Generated — do not
-  hand-edit.**
-- `coffee/index.html` — coffee mosaic (`/coffee/`). **Generated — do not
-  hand-edit.**
+- `index.html` — homepage (`/`): name, profile links, and a card per page
+- `workouts/index.html` — fitness calendar (`/workouts/`)
+- `reading/index.html` — every book, stacked by month (`/reading/`)
+- `coffee/index.html` — every bag of coffee, one bean each (`/coffee/`)
 - `404.html` — not-found page, served by the host for any unknown URL
+
+All but `404.html` are **generated: do not hand-edit them**. Each script below
+rebuilds its own page and the homepage, so commit both.
 
 ## Regenerating the coffee page
 
@@ -39,7 +38,7 @@ The columns are described in `CLAUDE.md`.
 
 ## Regenerating the workouts page
 
-`workouts/index.html` (including its pre-rendered SVG calendars) is built from
+`workouts/index.html` is built from
 the CSVs in `data/fitness/` by a small Python script (stdlib only, no
 dependencies):
 
@@ -49,7 +48,7 @@ python3 scripts/gen_workouts.py
 
 Re-run it whenever the data changes — e.g. after appending new rows to
 `data/fitness/cp_classes.csv`. The script overwrites `workouts/index.html` in
-place; commit the regenerated file along with the data change.
+place, and `index.html` too; commit both along with the data change.
 
 CorePower doesn't offer a CSV export, so to add new classes you can either
 manually append rows to `data/fitness/cp_classes.csv`, or give a recent

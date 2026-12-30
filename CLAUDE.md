@@ -5,27 +5,28 @@ no bundler, no dependencies at runtime.
 
 ## Philosophy: single-file pages
 
-Each page is one self-contained `.html` file at the repo root. CSS lives in a
-`<style>` block in the `<head>`. JavaScript is kept to a minimum: a tiny inline
-theme toggle on every page, plus the reading and coffee pages' click-to-reveal
-listeners (see below). There is **no build step** — files are served as-is. Fonts (Fraunces +
-Atkinson Hyperlegible) are the one external dependency, loaded from Google Fonts.
+Each page is one self-contained `.html` file: CSS in a `<style>` block in the
+`<head>`, JavaScript kept to a minimum. There is **no build step** on the host;
+files are served as-is. Fonts (Bricolage Grotesque for headings, Figtree for
+text) are the one external dependency, loaded from Google Fonts.
 
 Pages:
 
-- `index.html` — the landing page (name + profile links), served at `/`.
-- `workouts/index.html` — the fitness page, a day-level workout calendar.
-  **Generated** — see below; do not hand-edit.
-- `reading/index.html` — the reading page, a book mosaic. **Generated** — see
-  below; do not hand-edit.
-- `coffee/index.html` — the coffee page, a mosaic of bags. **Generated** — see
-  below; do not hand-edit.
-- `404.html` — the not-found page. Cloudflare Pages serves a root `404.html` for
-  any unmatched URL (without it, Pages falls back to `index.html` with a 200), so
-  every asset and link in it is root-absolute (`/favicon.svg`, `/`). The 404 is
-  drawn in the same squares as the subpages, with one square missing from the
-  last 4; that square drifts underneath (CSS-only, after
-  ascii.rest/not-found's ghost).
+- `index.html` — the homepage, served at `/`. **Generated.**
+- `workouts/index.html` — the fitness page. **Generated.**
+- `reading/index.html` — the reading page. **Generated.**
+- `coffee/index.html` — the coffee page. **Generated.**
+- `404.html` — the not-found page, **written by hand**. Cloudflare Pages serves a
+  root `404.html` for any unmatched URL (without it, Pages falls back to
+  `index.html` with a 200), so every asset and link in it is root-absolute
+  (`/favicon.svg`, `/`). The 404 is drawn in the calendar's squares, with one
+  square missing from the last 4; that square drifts underneath (CSS-only, after
+  ascii.rest/not-found's ghost). It carries its own copy of the palette and the
+  theme toggle: keep them in sync with `scripts/common.py`.
+
+Never hand-edit a generated page: change the generator and re-run it. What the
+four share (palette, base CSS, `<head>`, theme toggle) lives in
+[`scripts/common.py`](scripts/common.py).
 
 The directory-plus-index layout on subpages is deliberate: it yields clean
 `/workouts` and `/reading` URLs on any static host without extensionless-URL
@@ -33,99 +34,86 @@ rewriting. Link to them **with the trailing slash** (`/reading/`) — `/reading`
 301s to `/reading/`, and a redirect makes the browser skip the view transition.
 
 Pages navigate with **cross-document view transitions** (`@view-transition`,
-plus `view-transition-name: theme-toggle` so the fixed toggle does not
-cross-fade with the page). This is CSS-only and additive — unsupported browsers
-just navigate instantly — but it requires `http(s)`, so it does not appear over
-`file://`.
-
-Two things to leave alone here:
+plus `view-transition-name: theme-toggle` so the toggle does not cross-fade with
+the page). This is CSS-only and additive, but it requires `http(s)`, so it does
+not appear over `file://`.
 
 - **Don't pair mismatched elements with a shared `view-transition-name`.** A
-  morph between the landing `h1` (480×72, 54px, gradient) and a subpage
-  back-link (91×23, 14px, muted) was tried and reverted: snapshots are rasters
-  stretched into one animating box, so aspect ratios that far apart visibly
-  squash and ghost the text. Pair elements of similar size and shape, or not at
-  all.
-- **`scrollbar-gutter: stable` on `html` is load-bearing.** The landing page
-  does not scroll and subpages do, so without it a scrollbar appears mid-
-  navigation and shifts the centred content and the fixed toggle sideways.
+  morph between the homepage `h1` and a subpage back-link was tried and
+  reverted: snapshots are rasters stretched into one animating box, so very
+  different aspect ratios squash and ghost the text.
+- **`scrollbar-gutter: stable` on `html` is load-bearing.** Without it a
+  scrollbar can appear mid-navigation and shift the page sideways.
 
 ## Link previews
 
 Every page carries Open Graph tags plus `twitter:card` (`summary_large_image`;
 X falls back to the `og:` title, description and image). They share one image,
-`og.png` (1200×630, the landing `h1` on `--ink`), and need **absolute** URLs, so
-the site origin (`https://www.peterhmiller.com`) is written into each `<head>`. The subpages' tags live in the
-generators' templates, like the rest of their markup.
+`og.png` (1200×630, the name on the light `--bg`, over a red, gold and blue
+stripe), and need **absolute** URLs, so
+the site origin (`https://www.peterhmiller.com`) is written into each `<head>`. The tags live in
+`scripts/common.py`.
 
 ## Palette & theming
 
 Colors are CSS custom properties on `:root` (dark, the default) with overrides
 under `[data-theme='light']`. Keep both themes in sync when adding a variable.
 
-Core palette (shared by every page):
+| var                    | role                                             |
+| ---------------------- | ------------------------------------------------ |
+| `--bg`, `--ink`        | page background, primary text                    |
+| `--muted`, `--hair`    | secondary text, dividers                         |
+| `--card`, `--pick`     | homepage cards, a selected row or month          |
+| `--gold`, `--star`     | five stars and loved coffee: as a fill, as text  |
+| `--blue-1`, `--blue-2` | every other book, alternating so a stack reads as separate spines; `--blue-2` is also ok/nope coffee |
+| `--otf`, `--cp`, `--empty` | Orangetheory, CorePower, a day off           |
 
-| var           | role                                    |
-| ------------- | --------------------------------------- |
-| `--ink`       | page background                         |
-| `--paper`     | primary text                            |
-| `--muted`     | secondary text, labels, dividers-ish    |
-| `--hairline`  | borders / dividers                      |
-| `--jade`, `--sky`, `--indigo`, `--violet` | the iridescent accent ramp (used in the animated name gradient and per-link hues) |
+Color is always categorical, never a scale. `--star` is deeper than `--gold` in
+light mode because a pale gold glyph is hard to see on the light background.
 
 Theme selection: an inline script reads `localStorage.theme`, falling back to
-`prefers-color-scheme`. The toggle button sets/removes `data-theme='light'` on
-`<html>`. Copy this block verbatim into any new page so theming stays consistent.
+`prefers-color-scheme`, so the site follows the visitor's OS until they use the
+toggle. The toggle sets/removes `data-theme='light'` on `<html>`.
 
-The workouts calendar adds its own vars (`--otf`, `--cp`, `--empty`) —
-one flat color per era, defined in both themes. Edit those in the generator, not
-the output.
-
-The reading mosaic adds `--book` (an ordinary book) and `--metal-1..5` plus
-`--metal-flat` (the five-star gold ramp). `index.html` carries flat `--gold` and
-`--book` too, so its teaser squares match the pages they link to (the coffee
-teaser adds a hollow square for a nope), plus `--roast`, the coffee link's
-hover accent.
-
-## The workouts page (generated)
-
-`workouts/index.html` is produced by [`scripts/gen_workouts.py`](scripts/gen_workouts.py)
-from the CSVs in `data/fitness/`:
-
-- `otf_workouts_full.csv` — Orangetheory sessions (dates, splat points, …)
-- `cp_classes.csv` — CorePower classes (append new rows here over time)
-
-The hero is a GitHub-style day-level calendar: one block per year (newest on
-top), one square per day. Color marks the era only — flat `--otf` for
-Orangetheory, flat `--cp` for CorePower — not intensity. A summary card above
-it carries the totals. The generator emits **two** pre-rendered SVGs — a wide
-layout (one ~53-week strip per year) and a narrow one (each year wrapped into
-rows of 4 months) — and a `max-width: 600px` media query swaps between them,
-so the page is responsive with no JS and no horizontal scroll.
-
-The SVG is **pre-rendered** into the HTML so the page works with no JS.
-Regenerate whenever the CSVs change (e.g. new CorePower classes):
+## Regenerating
 
 ```bash
-python3 scripts/gen_workouts.py
+python3 scripts/gen_workouts.py   # data/fitness/*.csv
+python3 scripts/gen_reading.py    # data/reading/books.csv
+python3 scripts/gen_coffee.py     # data/coffee/bags.csv
 ```
 
-To change colors, geometry, or copy, edit the generator and re-run — never edit
-`workouts/index.html` directly, as it is overwritten.
+**Each of these also rewrites `index.html`**, whose cards show the latest data,
+so commit `index.html` along with the page. (`scripts/gen_home.py` does only the
+homepage.) Run all three after changing `common.py`. A check on pull requests
+re-runs them and fails if any page is out of date.
 
-## The reading page (generated)
+Output depends only on the data, never the clock, or that check would start
+failing by itself.
 
-`reading/index.html` is produced by [`scripts/gen_reading.py`](scripts/gen_reading.py)
-from `data/reading/books.csv`:
+## The homepage
 
-```bash
-python3 scripts/gen_reading.py
-```
+Name, profile links, then a card per page: two month calendars, the five latest
+books as spines (gold for five stars), and the beans. No section headings, by
+choice. `↗` marks links that leave the site, `→` the cards.
 
-`books.csv` is the **master copy** of the reading log. It began as a StoryGraph
-export and keeps that export's exact header, so it can still be imported
-elsewhere, but it is no longer replaced by one: append new books at the bottom
-and never overwrite the file. For a new row:
+The Fitness card's "this month" is the month of the **most recent workout**, with
+the month before it on the left.
+
+## The fitness page
+
+From `otf_workouts_full.csv` (Orangetheory) and `cp_classes.csv` (CorePower;
+append new rows here). One native `<details>` per year, newest open: closed it
+shows a bar per month, open it unfolds in place into twelve month calendars
+(weeks start on Sunday). Each year's legend lists only the studios it has. No
+JavaScript.
+
+## The reading page
+
+`data/reading/books.csv` is the **master copy** of the reading log. It began as a
+StoryGraph export and keeps that export's exact header, so it can still be
+imported elsewhere, but it is no longer replaced by one: append new books at the
+bottom and never overwrite the file. For a new row:
 
 - `Title`, `Authors`, `Contributors` — names comma-separated, contributors with
   their role, e.g. `Olga Meerson (Translator)`.
@@ -138,84 +126,34 @@ and never overwrite the file. For a new row:
 - `Star Rating` — `1.0` to `5.0`, or blank. The page marks only `5.0`.
 - Leave the other columns blank.
 
-One small square per book, in finish order, grouped into a block per year
-(newest on top), wrapping at a fixed number per row so no row spans the page.
-Color is categorical like the workouts page — five stars versus everything else,
-never a scale. Same two-SVG responsive trick (40 books per row wide, 24 narrow).
+Each year is a chart of spines stacked by month, five stars at the bottom, with a
+list underneath. Selecting the year opens its five-star books; selecting a month
+lists everything from that month; the button switches to the whole year.
 
-Three things here are load-bearing:
+- **Every book is a row in the HTML**, and the script only toggles `hidden`.
+  Without JavaScript a `<noscript>` style shows them all.
+- **A year with no five-star books yet lists everything instead**, which is the
+  normal state every January.
+- **Subtitles are dropped** ("Caste: The Origins…" is "Caste"), except where that
+  would give two different books the same name ("Batman: Hush", "Batman: Year
+  One").
+- Spine widths and offsets come from the title's length, so a stack looks
+  hand-piled but is identical on every run.
 
-- **The metal is one gradient, not 227.** A gradient inside a 10px square is
-  invisible, so a single `<linearGradient>` in `userSpaceOnUse` coordinates
-  spans the whole grid and every five-star square samples it at its own
-  position. That positional variation is what reads as metal. It also drifts via
-  SMIL, echoing the `<h1>` sheen.
-- **The two metal ramps are not the same shape.** Dark mode gets a bright
-  specular highlight; on light paper that highlight would vanish, so light mode
-  keeps the ramp in a narrow mid-dark band and gets its metallic quality from
-  saturation instead. Light mode's `--book` is also lightened so five stars
-  separate by value as well as hue — hue alone fails for colourblind readers.
-  Both ramps keep a high floor on purpose: the variation is decorative, so no
-  square should look dim enough to imply it is *less* of a five-star.
-- **Book details are click-to-reveal, at every width.** Clicking or tapping a
-  square prints its book into a bar pinned to the bottom of the viewport — the
-  same interaction on desktop and touch. This is the page's one piece of
-  non-theme JavaScript: a delegated `click` listener on each layout.
+## The coffee page
 
-  The labels are `data-b` attributes, **not** `<title>` children, on purpose: a
-  `<title>` forces a native hover tooltip, which would compete with the bar.
-  (Hover tooltips were the original desktop treatment and were dropped for
-  exactly that reason.) Hovering still strokes the square with `--paper`, which
-  inverts with the theme so it reads over both slate and gold.
+`data/coffee/bags.csv` is kept by hand (new bags usually arrive through the Site
+Inbox): `roaster, coffee, drank, rating, decaf, notes`. `drank` is `YYYY` or
+`YYYY-MM` (old bags rarely have a day, so none is asked for); `rating` is `nope`
+/ `ok` / `loved`; `decaf` is `yes` or blank. Kept oldest first, new rows appended
+at the bottom. The generator fails with a file and line number on a malformed
+row.
 
-  Only the **wide** layout carries `data-b`. Both layouts emit the same books in
-  the same order, so a narrow square is resolved by looking up **the wide
-  layout at the same index**. Duplicating 1,383 labels instead would take the
-  gzipped page from ~70 KB to ~113 KB. If you change the emit order of either
-  layout, that index lookup silently returns the wrong book.
-- **The "5 stars only" switch is CSS-only and driven by the URL fragment**, so
-  the list is linkable as `/reading/#five-stars`. `body:has(#five-stars:target)`
-  swaps which section displays — no JavaScript, so the click listener stays the
-  page's only non-theme script; browsers without `:has()` just stay on the mosaic,
-  which is the default. The iOS-style track and knob are a *single* element that
-  animates, with two absolutely-positioned anchors (`#five-stars` / `#top`)
-  layered over it as hit areas, one hidden at a time — a checkbox would animate
-  the same way but could not be linked to, and would contradict the hash if
-  someone arrived on one. **Both targets carry `scroll-margin-top: 100vh`** on
-  purpose: it puts the anchor above the document start so the browser clamps to
-  the top, meaning the switch never scrolls itself off screen. The list renders
-  as real HTML (not SVG) so titles are selectable and findable with ⌘F.
-
-## The coffee page (generated)
-
-`coffee/index.html` is produced by [`scripts/gen_coffee.py`](scripts/gen_coffee.py)
-from `data/coffee/bags.csv`, kept by hand (new bags usually arrive through the
-Site Inbox): `roaster, coffee, drank, rating, decaf, notes`. `drank` is `YYYY`
-or `YYYY-MM` (old bags rarely have a day, so none is asked for); `rating` is
-`nope` / `ok` / `loved`; `decaf` is `yes` or blank. Kept oldest first, new rows
-appended at the bottom.
-
-```bash
-python3 scripts/gen_coffee.py
-```
-
-The generator fails with a file and line number on a malformed row.
-
-It is **a copy of /reading on purpose**: the same mosaic geometry, metal
-gradient, readout bar, wide/narrow SVG pair with the index lookup, and
-fragment-driven switch (`/coffee/#loved` swaps the mosaic for a list of loved
-bags). Everything said about /reading above holds here, so change the two
-together. What differs:
-
-- **Three categories, not two.** Loved takes the metal, ok the flat `--book`,
-  and nope is a **hollow** `--book` outline (`fill: transparent` so the square
-  stays clickable). Hollow differs by shape, not hue, so it reads at 10px and
-  for colourblind readers without drawing the eye to the misses.
-- **Decaf has no mark** by choice; it shows in the readout and the list.
-- **Order.** Within a year, by month with month-less bags counted as earliest,
-  ties kept in row order.
-- The wide squares carry `data-n` (notes) beside `data-b`; the readout prints
-  it on a second line.
+Three rows of beans, one bean per bag. Horizontal rows that wrap at 15 were
+chosen over vertical stacks so the page grows slowly. A nope is a **hollow**
+bean, so it differs by shape and not only hue. Selecting a row lists its bags
+under a heading per year, which is why a row only needs to say "Dec". Within a
+year, bags sort by month, and bags without a month count as earliest.
 
 ## Previewing
 
@@ -234,4 +172,4 @@ Then visit <http://localhost:8000>. (`.claude/launch.json` defines this as the
 
 - Match the existing file's formatting: 2-space indentation, single quotes in JS.
 - Keep pages self-contained and dependency-free; don't introduce a build tool.
-- When adding a page, reuse the palette variables and the theme-toggle block.
+- When adding a page, build it with `write_page` from `scripts/common.py`.

@@ -6,14 +6,14 @@
     <title>Coffee — Peter Miller</title>
     <meta
       name="description"
-      content="Every bag of coffee since 2026, one square at a time."
+      content="Every bag of coffee since 2026, one bean at a time."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Peter Miller" />
     <meta property="og:title" content="Coffee — Peter Miller" />
     <meta
       property="og:description"
-      content="Every bag of coffee since 2026, one square at a time."
+      content="Every bag of coffee since 2026, one bean at a time."
     />
     <meta property="og:url" content="https://www.peterhmiller.com/coffee/" />
     <meta property="og:image" content="https://www.peterhmiller.com/og.png" />
@@ -30,100 +30,50 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --ink: #0f1218;
-        --paper: #e9ebee;
-        --muted: #8f98a3;
-        --hairline: #232a34;
-        --jade: #4cc8a3;
-        --sky: #5aa8e8;
-        --indigo: #7b83ea;
-        --violet: #a982e3;
-        --sheen-edge: var(--paper);
-
-        /* the same palette as /reading: one flat slate for an ok bag, the metal
-           ramp for a loved one, and a hollow slate outline for a nope.
-           The ramp is bright at its peak -- on the dark ink those highlights
-           read as light catching a surface. Its floor stays high on purpose:
-           the variation is decorative, so no square should look dim enough to
-           suggest it is somehow *less* of a five-star than its neighbour. */
-        --book: #3f4d60;
-        --metal-1: #a8822f;
-        --metal-2: #dcb468;
-        --metal-3: #f6e4b2;
-        --metal-4: #cfa147;
-        --metal-5: #b28f3c;
-        --metal-flat: #d4a24c;
+        --bg: #121130; /* page background */
+        --ink: #eceeff; /* primary text */
+        --muted: #a5a8d8; /* secondary text */
+        --hair: #33335f; /* dividers */
+        --card: #1d1c45; /* the homepage cards */
+        --pick: #2d2d63; /* a selected row or month */
+        --gold: #f8bc24; /* five-star books, loved coffee */
+        --star: #f8bc24; /* the same gold as text */
+        --blue-1: #4754b4; /* every other book; the two blues alternate */
+        --blue-2: #6473db;
+        --on-blue: #ffffff; /* text on either blue */
+        --on-gold: #121130;
+        --otf: #ff7657; /* Orangetheory */
+        --cp: #7c93ff; /* CorePower */
+        --empty: #25254f; /* a day off */
       }
 
       [data-theme='light'] {
-        --ink: #f2f3f5;
-        --paper: #1a2028;
-        --muted: #5c6672;
-        --hairline: #d6dae0;
-        --jade: #1f9a78;
-        --sky: #2f7fc4;
-        --indigo: #5560cf;
-        --violet: #7e58c4;
-        --sheen-edge: #1a2028;
-
-        /* Light mode inverts the problem. A metal's bright specular highlight
-           is invisible on paper, so here the ramp lives in a narrow mid-dark
-           band and gets its metallic quality from saturation shifts instead.
-           The neutral is lightened so five stars separate by value as well as
-           hue -- hue alone would fail for colourblind readers. */
-        --book: #c0c9d3;
-        --metal-1: #7a5a12;
-        --metal-2: #a8801f;
-        --metal-3: #c9a134;
-        --metal-4: #96701a;
-        --metal-5: #86641a;
-        --metal-flat: #96701a;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      html {
-        height: 100%;
-        /* reserve the scrollbar gutter on every page: the landing page does not
-           scroll and this one does, so without this the centred content and the
-           fixed toggle shift sideways by the scrollbar width on navigation */
-        scrollbar-gutter: stable;
-      }
-
-      body {
-        min-height: 100%;
-        display: grid;
-        justify-items: center;
-        align-content: start;
-        background: var(--ink);
-        color: var(--paper);
-        font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
-        font-size: 1.0625rem;
-        line-height: 1.6;
-        padding: clamp(3rem, 10vh, 6rem) 1.5rem 4rem;
-        transition:
-          background 240ms ease,
-          color 240ms ease;
-      }
-
-      main {
-        width: 100%;
-        max-width: 44rem;
+        --bg: #e9edfc;
+        --ink: #1a1947;
+        --muted: #545586;
+        --hair: #c3cbef;
+        --card: #ffffff;
+        --pick: #cdd6fa;
+        --gold: #e8a200;
+        --star: #c58300; /* deeper than --gold, which is too pale for a glyph */
+        --blue-1: #a5b2f3;
+        --blue-2: #7f92ec;
+        --on-blue: #1a1947;
+        --on-gold: #1a1947;
+        --otf: #e0402a;
+        --cp: #2f4be0;
+        --empty: #d3daf6;
       }
 
       /* --- Cross-document view transitions ---
          Same-origin navigations cross-fade instead of hard-cutting. Requires
-         http(s) (not file://) and is Chrome/Safari-only today; unsupported
-         browsers just navigate instantly, so this is purely additive. */
+         http(s) (not file://); unsupported browsers just navigate instantly,
+         so this is purely additive. */
       @view-transition {
         navigation: auto;
       }
@@ -134,419 +84,331 @@
         }
       }
 
-      .eyebrow {
-        color: var(--muted);
-        font-size: 0.875rem;
-        letter-spacing: 0.02em;
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
       }
 
-      .eyebrow a {
-        color: var(--muted);
+      html {
+        /* reserve the scrollbar gutter on every page, so content does not shift
+           sideways between a page that scrolls and one that does not */
+        scrollbar-gutter: stable;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Figtree', system-ui, sans-serif;
+        font-size: 1rem;
+        line-height: 1.45;
+        transition:
+          background 240ms ease,
+          color 240ms ease;
+      }
+
+      .page {
+        max-width: 35rem;
+        margin: 0 auto;
+        padding: 1rem 1.5rem 3rem;
+      }
+
+      a {
+        color: inherit;
         text-decoration: none;
-        border-bottom: 1px solid var(--hairline);
       }
 
-      .eyebrow a:hover,
-      .eyebrow a:focus-visible {
-        color: var(--paper);
+      a:hover {
+        text-decoration: underline;
       }
 
-      h1 {
-        font-family: 'Fraunces', serif;
-        font-weight: 600;
-        font-size: clamp(2.2rem, 7vw, 3rem);
-        letter-spacing: -0.015em;
-        line-height: 1.2;
-        padding-bottom: 0.12em; /* room for descenders under background-clip: text */
-        margin-top: 0.4rem;
-        background: linear-gradient(
-          100deg,
-          var(--sheen-edge) 0%,
-          var(--jade) 28%,
-          var(--sky) 44%,
-          var(--indigo) 60%,
-          var(--violet) 76%,
-          var(--sheen-edge) 100%
-        );
-        background-size: 220% 100%;
-        background-position: 0% 0;
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        animation: sheen 14s ease-in-out infinite alternate;
-      }
-
-      @keyframes sheen {
-        from { background-position: 0% 0; }
-        to { background-position: 100% 0; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        h1 { animation: none; background-position: 50% 0; }
-      }
-
-      .lede {
-        margin-top: 0.75rem;
-        color: var(--muted);
-        max-width: 42rem;
-      }
-
-      /* --- summary card --- */
-      .summary-card {
-        margin-top: 2.25rem;
-        border: 1px solid var(--hairline);
-        border-radius: 14px;
-        padding: 1.5rem 2rem;
-        width: fit-content;
-        max-width: 100%;
-      }
-      .summary-primary {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2.5rem;
-        align-items: baseline;
-      }
-      .stat .num {
-        font-family: 'Fraunces', serif;
-        font-weight: 600;
-        font-size: 2.2rem;
-        line-height: 1;
-      }
-      .stat .lbl {
-        color: var(--muted);
-        font-size: 0.8rem;
-        margin-top: 0.25rem;
-      }
-      .summary-primary .stat:first-child .num {
-        font-size: 2.8rem;
-      }
-      .num .dot {
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        border-radius: 4px;
-        margin-right: 0.5rem;
-        vertical-align: 0.06em;
-        background: linear-gradient(
-          135deg,
-          var(--metal-2),
-          var(--metal-3),
-          var(--metal-4),
-          var(--metal-1)
-        );
-      }
-
-      /* --- the mosaic --- */
-      .hero {
-        margin-top: 2.25rem;
-      }
-      svg.mosaic {
-        display: block;
-        width: 100%;
-        height: auto;
-        overflow: visible;
-      }
-      svg.narrow { display: none; }
-
-      .mosaic .yr {
-        font-family: 'Fraunces', serif;
-        font-weight: 600;
-        font-size: 13px;
-        fill: var(--muted);
-      }
-      .mosaic .yn {
-        font-family: 'Atkinson Hyperlegible', sans-serif;
-        font-size: 9.5px;
-        fill: var(--muted);
-        opacity: 0.75;
-      }
-
-      .mosaic .b {
-        fill: var(--book);
+      button {
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        background: none;
+        border: 0;
         cursor: pointer;
       }
-      .mosaic .loved {
-        fill: url(#metal);
-      }
-      /* a nope is a hollow outline: set apart from ok by shape, not hue, so it
-         survives 10px and colourblind eyes, and it stays quiet. The fill is
-         transparent rather than none so the whole square is still clickable,
-         and the 1px inset stroke keeps it the same size as its neighbours. */
-      .mosaic .nope {
-        fill: transparent;
-        stroke: var(--book);
-        stroke-width: 1.5;
-      }
 
-      /* Hover previews the target, .sel marks the square whose bag is showing.
-         --paper inverts with the theme, so the outline reads against both the
-         slate and the gold. The stroke is centred on the edge, so half of it
-         sits in the 3px gutter and never touches a neighbour. */
-      .mosaic .b:hover,
-      .mosaic .b.sel {
-        stroke: var(--paper);
-        stroke-width: 1.5;
-      }
-
-      /* Under reduced motion, skip the drifting gradient entirely and use one
-         flat metal tone -- SMIL animation cannot be paused from CSS. */
-      @media (prefers-reduced-motion: reduce) {
-        .mosaic .loved { fill: var(--metal-flat); }
-      }
-
-      footer {
-        margin-top: 3rem;
-        color: var(--muted);
-        font-size: 0.8rem;
-        opacity: 0.8;
-      }
-
-      .hint {
-        margin-top: 1.1rem;
-        color: var(--muted);
-        font-size: 0.8rem;
-        opacity: 0.8;
-      }
-
-      /* --- readout: a bar pinned to the bottom, at every width. Selecting a
-             square is the one way to read a bag off the mosaic, so the same
-             treatment runs on desktop and touch alike. --- */
-      .readout {
-        display: none;
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 10;
-        background: var(--ink);
-        border-top: 1px solid var(--hairline);
-        color: var(--paper);
-        font-size: 0.85rem;
-        line-height: 1.45;
-        padding: 0.85rem 1.25rem;
-        padding-bottom: calc(0.85rem + env(safe-area-inset-bottom));
-      }
-      .readout.show {
-        display: flex;
-        justify-content: center;
-      }
-      /* keep the text lined up with the page's own column instead of the
-         far-left edge of a wide bar */
-      .readout > span {
-        width: 100%;
-        max-width: 44rem;
-      }
-      /* nothing is hidden behind the fixed bar */
-      body:has(.readout.show) { padding-bottom: 7rem; }
-      /* the readout describes a square in the mosaic, so it goes away with it */
-      body:has(#loved:target) .readout { display: none; }
-
-      /* --- view switch: an iOS-style toggle --- */
-      .switchwrap {
-        position: relative;
-        display: inline-grid;
-        justify-items: center;
-        gap: 0.25rem; /* the same gap as a stat's number and label */
-        margin-left: auto; /* pushes it to the far edge of the card */
-        /* bottom-aligned, so its label shares a line with the stats' labels */
-        align-self: end;
-      }
-      .switchtrack {
-        width: 46px;
-        height: 27px;
-        border-radius: 999px;
-        background: var(--hairline);
-        position: relative;
-        transition: background 220ms ease;
-      }
-      .knob {
-        position: absolute;
-        top: 3px;
-        left: 3px;
-        width: 21px;
-        height: 21px;
-        border-radius: 50%;
-        background: var(--muted);
-        transition:
-          transform 220ms cubic-bezier(0.4, 0, 0.2, 1),
-          background 220ms ease;
-      }
-      /* styled exactly like a stat's label, and it stays muted when on: the
-         gold track already says so */
-      .switchlbl {
-        font-size: 0.8rem;
-        color: var(--muted);
-        white-space: nowrap;
-      }
-
-      /* the whole wrap is clickable, label included; only one anchor shows */
-      .hit {
-        position: absolute;
-        inset: -4px;
-        border-radius: 10px;
-      }
-      .to-mosaic { display: none; }
-      .hit:focus-visible {
-        outline: 2px solid var(--indigo);
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--ink);
         outline-offset: 2px;
       }
 
-      /* "on" state. The knob takes --ink, which is the page background and so
-         is always the opposite of the gold it sits on, in either theme. */
-      body:has(#loved:target) .switchtrack {
-        background: var(--metal-flat);
-      }
-      body:has(#loved:target) .knob {
-        transform: translateX(19px);
-        background: var(--ink);
-      }
-      body:has(#loved:target) .to-list { display: none; }
-      body:has(#loved:target) .to-mosaic { display: block; }
-
-      @media (prefers-reduced-motion: reduce) {
-        .knob,
-        .switchtrack { transition: none; }
-      }
-
-      /* --- five-star list view --- */
-      .list-view {
-        display: none;
-        margin-top: 2.25rem;
-        /* Jumping to #loved would scroll the list to the top of the
-           viewport, taking the switch with it and leaving no way back. An
-           oversized scroll margin puts the target above the document start, so
-           the browser clamps to the top and nothing moves -- while the URL stays
-           shareable. */
-        scroll-margin-top: 100vh;
-      }
-      body:has(#loved:target) .hero { display: none; }
-      body:has(#loved:target) .list-view { display: block; }
-      .ygroup + .ygroup { margin-top: 2rem; }
-      .ygroup h2 {
-        font-family: 'Fraunces', serif;
-        font-weight: 600;
-        font-size: 1.15rem;
-        color: var(--muted);
-        display: flex;
-        align-items: baseline;
-        gap: 0.6rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid var(--hairline);
-      }
-      .ygroup h2 .yn {
-        font-family: 'Atkinson Hyperlegible', sans-serif;
-        font-size: 0.75rem;
-        font-weight: 400;
-        margin-left: auto;
-        opacity: 0.75;
-      }
-      .ygroup ul {
+      ul {
         list-style: none;
-        margin-top: 0.85rem;
-        display: grid;
-        gap: 0.9rem;
       }
-      .ygroup li {
-        display: grid;
-        grid-template-columns: 11px 1fr auto;
-        gap: 0.7rem;
-        align-items: baseline;
-        font-size: 0.95rem;
-        line-height: 1.4;
-      }
-      /* title on its own line, author beneath it */
-      .ygroup .t,
-      .ygroup .a { display: block; }
-      .ygroup .bullet {
-        width: 11px;
-        height: 11px;
-        border-radius: 3px;
-        /* the SVG gradient cannot be reused in HTML, so this is the same ramp
-           expressed as a CSS gradient -- matching the legend and card dot */
-        background: linear-gradient(
-          135deg,
-          var(--metal-2),
-          var(--metal-3),
-          var(--metal-4),
-          var(--metal-1)
-        );
-        transform: translateY(0.1em);
-      }
-      .ygroup .a {
-        color: var(--muted);
-        font-size: 0.85rem;
-        margin-top: 0.15rem;
-      }
-      .ygroup .n { font-style: italic; }
-      .readout .notes {
+
+      svg {
         display: block;
-        color: var(--muted);
-      }
-      .ygroup .m {
-        color: var(--muted);
-        font-size: 0.75rem;
-        white-space: nowrap;
-        opacity: 0.7;
       }
 
-      /* --- narrow screens: fewer books per row so squares stay legible --- */
-      @media (max-width: 600px) {
-        .summary-card { width: 100%; }
-        .summary-primary {
-          justify-content: center;
-          text-align: center;
-          gap: 1.25rem 2.5rem;
-        }
-        /* the total gets its own row, the other stat shares the next one --
-           without this they wrap lopsided */
-        .summary-primary .stat:first-child { flex-basis: 100%; }
-        /* the switch drops to its own centred row rather than hugging an edge */
-        .switchwrap {
-          margin-left: 0;
-          justify-self: center;
-        }
-        svg.wide { display: none; }
-        svg.narrow { display: block; }
+      [hidden] {
+        display: none !important;
       }
 
-      /* --- theme toggle (same as index) --- */
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 2.75rem;
+      }
+
+      .back {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        font-size: 0.9375rem;
+        color: var(--muted);
+      }
+
+      h1,
+      h2,
+      .display {
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      h1 {
+        margin-top: 0.25rem;
+        font-size: 3.25rem;
+        line-height: 1.02;
+      }
+
+      .lede {
+        margin-top: 0.875rem;
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+
+      .gold {
+        fill: var(--gold);
+      }
+      .blue-1 {
+        fill: var(--blue-1);
+      }
+      .blue-2 {
+        fill: var(--blue-2);
+      }
+      .otf {
+        fill: var(--otf);
+      }
+      .cp {
+        fill: var(--cp);
+      }
+      .empty {
+        fill: var(--empty);
+      }
+      .shelf {
+        fill: var(--ink);
+      }
+
+      /* --- Theme toggle --- */
       #theme-toggle {
-        position: fixed;
-        top: 1.25rem;
-        right: 1.25rem;
-        width: 2.5rem;
-        height: 2.5rem;
-        view-transition-name: theme-toggle; /* stays put across navigations */
+        /* the icon, not its larger tap target, lines up with the column */
+        margin: 0 -0.8125rem 0 auto;
+        width: 2.75rem;
+        height: 2.75rem;
         display: grid;
         place-items: center;
-        background: transparent;
-        border: 1px solid var(--hairline);
-        border-radius: 50%;
         color: var(--muted);
+        view-transition-name: theme-toggle; /* stays put across navigations */
+      }
+
+      #theme-toggle:hover {
+        color: var(--ink);
+      }
+
+      #theme-toggle svg {
+        width: 1.125rem;
+        height: 1.125rem;
+      }
+
+      /* show the icon of the theme you'd switch to */
+      #theme-toggle .moon,
+      [data-theme='light'] #theme-toggle .sun {
+        display: none;
+      }
+      [data-theme='light'] #theme-toggle .moon {
+        display: block;
+      }
+
+      /* --- Years that open in place --- */
+      details {
+        border-top: 1px solid var(--hair);
+      }
+
+      summary {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
         cursor: pointer;
-        transition:
-          color 160ms ease,
-          border-color 160ms ease;
+        list-style: none;
       }
-      #theme-toggle:hover,
-      #theme-toggle:focus-visible {
-        color: var(--paper);
-        border-color: var(--muted);
+
+      summary::-webkit-details-marker {
+        display: none;
       }
-      #theme-toggle:focus-visible {
-        outline: 2px solid var(--indigo);
-        outline-offset: 3px;
+
+      summary::after {
+        content: '+';
+        width: 0.875rem;
+        font-size: 1.25rem;
+        text-align: center;
       }
-      #theme-toggle svg { width: 1.125rem; height: 1.125rem; }
-      #theme-toggle .sun { display: none; }
-      #theme-toggle .moon { display: block; }
-      [data-theme='light'] #theme-toggle .sun { display: block; }
-      [data-theme='light'] #theme-toggle .moon { display: none; }
+
+      details[open] > summary::after {
+        content: '\2013';
+      }
+
+      /* --- Titles --- */
+      .ledger li {
+        display: flex;
+        gap: 0.625rem;
+        padding: 0.4375rem 0;
+      }
+
+      .ledger .mo {
+        flex: none;
+        width: 2.25rem;
+        font-size: 0.8125rem;
+        line-height: 1.375rem;
+        color: var(--muted);
+      }
+
+      .ledger .t {
+        display: block;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      .ledger .a {
+        display: block;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .star {
+        color: var(--star);
+      }
+
+      .ledger .star {
+        margin-left: 0.3125rem;
+      }
+
+      .more {
+        display: block;
+        width: 100%;
+        min-height: 2.75rem;
+        margin-top: 0.625rem;
+        border: 1.5px solid var(--ink);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .beans {
+        width: 100%;
+        height: auto;
+        fill: var(--blue-2);
+        stroke: var(--surface);
+        stroke-width: 1.4;
+        stroke-linecap: round;
+      }
+
+      .beans.loved {
+        fill: var(--gold);
+      }
+
+      .beans ellipse {
+        stroke: none;
+      }
+
+      .beans.nope,
+      .beans.nope ellipse {
+        fill: none;
+        stroke: var(--blue-2);
+      }
+
+      .groups {
+        margin: 1.25rem -0.5rem 0;
+        border-bottom: 1px solid var(--hair);
+      }
+
+      .groups button {
+        --surface: var(--bg);
+        display: grid;
+        grid-template-columns: 3.875rem minmax(0, 1fr);
+        align-items: center;
+        width: 100%;
+        padding: 0.75rem 0.5rem;
+        border-top: 1px solid var(--hair);
+        font-size: 0.9375rem;
+        line-height: 1.25rem;
+      }
+
+      .groups button:hover,
+      .groups button[aria-pressed='true'] {
+        --surface: var(--pick);
+        background: var(--pick);
+      }
+
+      #showing {
+        margin: 1.75rem 0 0.875rem;
+        font-size: 1.625rem;
+      }
+
+      details {
+        margin-top: 0.5rem;
+      }
+
+      summary {
+        min-height: 3rem;
+      }
+
+      summary h3 {
+        flex: 1;
+        font-size: 1.25rem;
+      }
+
+      summary .n {
+        font-size: 0.9375rem;
+        color: var(--muted);
+      }
+
+      .ledger .note {
+        display: block;
+        font-size: 0.875rem;
+      }
+
+      /* the rating is only worth saying when the ratings are mixed together */
+      .ledger:not([data-view='all']) .rate {
+        display: none;
+      }
     </style>
+    <noscript>
+      <style>
+        .ledger [hidden] {
+          display: block !important;
+        }
+        .ledger li[hidden] {
+          display: flex !important;
+        }
+        #showing {
+          display: none;
+        }
+      </style>
+    </noscript>
     <script>
-      /* Runs before first paint so the stored theme is already applied when
-         the page renders -- otherwise light-mode visitors see a flash of the
-         default dark palette on every navigation. */
+      /* Runs before first paint so the theme is already applied when the page
+         renders. Otherwise light-mode visitors would see a flash of the default
+         dark palette on every navigation. */
       ;(function () {
         var theme = null
         try {
@@ -566,86 +428,85 @@
     </script>
   </head>
   <body>
-    <button id="theme-toggle" type="button" aria-label="Switch to light mode">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-      </svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-      </svg>
-    </button>
+    <div class="page">
+      <header class="top">
+        <a class="back" href="/">&larr; Peter Miller</a>
+        <button id="theme-toggle" type="button" aria-label="Switch to light mode">
+          <!-- sun: shown in dark mode (click to go light) -->
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <!-- moon: shown in light mode (click to go dark) -->
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+      </header>
 
-    <!-- One shared metal ramp, referenced by both layouts. userSpaceOnUse means
-         each square samples the ramp at its own coordinates, so squares in
-         different years catch different highlights; reflect tiles it down the
-         page; the drift makes it read as metal rather than flat yellow. -->
-    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-      <defs>
-        <linearGradient id="metal" gradientUnits="userSpaceOnUse"
-          spreadMethod="reflect" x1="0" y1="0" x2="230" y2="290">
-          <stop offset="0%" stop-color="var(--metal-1)" />
-          <stop offset="22%" stop-color="var(--metal-2)" />
-          <stop offset="40%" stop-color="var(--metal-3)" />
-          <stop offset="58%" stop-color="var(--metal-4)" />
-          <stop offset="80%" stop-color="var(--metal-5)" />
-          <stop offset="100%" stop-color="var(--metal-2)" />
-          <animateTransform attributeName="gradientTransform" type="translate"
-            values="-230 0;230 0;-230 0" dur="20s" repeatCount="indefinite" />
-        </linearGradient>
-      </defs>
-    </svg>
+      <main>
+        <h1>Coffee</h1>
+        <p class="lede">
+          40 bags in 2026. Tap a group to see what’s in it.
+        </p>
 
-    <main>
-      <p class="eyebrow"><a href="/">&larr; Peter Miller</a></p>
-      <h1>Coffee by the numbers</h1>
-      <p class="lede">
-        Every bag of coffee since 2026, one square at a time.
-      </p>
-
-      <div class="summary-card">
-        <div class="summary-primary">
-          <div class="stat"><div class="num">40</div><div class="lbl">bags since 2026</div></div>
-          <div class="stat"><div class="num"><span class="dot"></span>14</div><div class="lbl">loved</div></div>
-
-          <!-- CSS-only view switch, driven by the URL fragment so the loved
-               view is linkable as /coffee/#loved. The track and knob are
-               a single element that animates via `body:has(#loved:target)`;
-               the two anchors are invisible hit areas layered over it, one of
-               which is hidden at any time. (A checkbox would animate the same
-               way but could not be linked to, and would disagree with the hash
-               if someone arrived on one.) -->
-          <div class="switchwrap">
-            <span class="switchtrack" aria-hidden="true"
-              ><span class="knob"></span
-            ></span>
-            <span class="switchlbl">loved only</span>
-            <a class="hit to-list" href="#loved"
-              aria-label="Show only loved bags"></a>
-            <a class="hit to-mosaic" href="#"
-              aria-label="Show all bags"></a>
-          </div>
+        <div class="groups">
+          <button type="button" data-r="loved" aria-pressed="false"><span><strong>14</strong> loved</span><svg class="beans loved" viewBox="0 0 270 20" aria-hidden="true"><g transform="translate(9 10) rotate(28)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(27 10) rotate(40)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(45 10) rotate(20)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(63 10) rotate(34)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(81 10) rotate(28)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(99 10) rotate(40)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(117 10) rotate(20)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(135 10) rotate(34)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(153 10) rotate(28)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(171 10) rotate(40)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(189 10) rotate(20)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(207 10) rotate(34)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(225 10) rotate(28)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(243 10) rotate(40)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g></svg></button>
+          <button type="button" data-r="ok" aria-pressed="false"><span><strong>15</strong> ok</span><svg class="beans ok" viewBox="0 0 270 20" aria-hidden="true"><g transform="translate(9 10) rotate(28)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(27 10) rotate(40)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(45 10) rotate(20)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(63 10) rotate(34)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(81 10) rotate(28)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(99 10) rotate(40)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(117 10) rotate(20)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(135 10) rotate(34)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(153 10) rotate(28)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(171 10) rotate(40)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(189 10) rotate(20)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(207 10) rotate(34)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(225 10) rotate(28)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(243 10) rotate(40)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g><g transform="translate(261 10) rotate(20)"><ellipse rx="6" ry="8"/><path d="M.8 -7.6C-3 -2.6 3 2.4 -.8 7.6"/></g></svg></button>
+          <button type="button" data-r="nope" aria-pressed="false"><span><strong>11</strong> nope</span><svg class="beans nope" viewBox="0 0 270 20" aria-hidden="true"><g transform="translate(9 10) rotate(28)"><ellipse rx="5.3" ry="7.3"/><path d="M.8 -6.9C-3 -2.6 3 2.4 -.8 6.9"/></g><g transform="translate(27 10) rotate(40)"><ellipse rx="5.3" ry="7.3"/><path d="M.8 -6.9C-3 -2.6 3 2.4 -.8 6.9"/></g><g transform="translate(45 10) rotate(20)"><ellipse rx="5.3" ry="7.3"/><path d="M.8 -6.9C-3 -2.6 3 2.4 -.8 6.9"/></g><g transform="translate(63 10) rotate(34)"><ellipse rx="5.3" ry="7.3"/><path d="M.8 -6.9C-3 -2.6 3 2.4 -.8 6.9"/></g><g transform="translate(81 10) rotate(28)"><ellipse rx="5.3" ry="7.3"/><path d="M.8 -6.9C-3 -2.6 3 2.4 -.8 6.9"/></g><g transform="translate(99 10) rotate(40)"><ellipse rx="5.3" ry="7.3"/><path d="M.8 -6.9C-3 -2.6 3 2.4 -.8 6.9"/></g><g transform="translate(117 10) rotate(20)"><ellipse rx="5.3" ry="7.3"/><path d="M.8 -6.9C-3 -2.6 3 2.4 -.8 6.9"/></g><g transform="translate(135 10) rotate(34)"><ellipse rx="5.3" ry="7.3"/><path d="M.8 -6.9C-3 -2.6 3 2.4 -.8 6.9"/></g><g transform="translate(153 10) rotate(28)"><ellipse rx="5.3" ry="7.3"/><path d="M.8 -6.9C-3 -2.6 3 2.4 -.8 6.9"/></g><g transform="translate(171 10) rotate(40)"><ellipse rx="5.3" ry="7.3"/><path d="M.8 -6.9C-3 -2.6 3 2.4 -.8 6.9"/></g><g transform="translate(189 10) rotate(20)"><ellipse rx="5.3" ry="7.3"/><path d="M.8 -6.9C-3 -2.6 3 2.4 -.8 6.9"/></g></svg></button>
         </div>
-      </div>
 
-      <section class="hero" aria-label="Coffee mosaic">
-        <svg class="mosaic wide" viewBox="0 0 517 36" role="img" preserveAspectRatio="xMinYMin meet" aria-label="One square per bag of coffee, grouped by year from 2026 at the top down to 2026. Loved bags are picked out in metallic gold; bags that missed are hollow outlines. Select any square for the coffee, roaster, and date."><text class="yr" x="0" y="15">2026</text><text class="yn" x="517" y="15" text-anchor="end">40 bags</text><rect class="b loved" x="0" y="21" width="10" height="10" rx="2" data-b="Decaf El Vergel Pink Bourbon — Equator Coffees · 2026 · loved · decaf"/><rect class="b" x="13" y="21" width="10" height="10" rx="2" data-b="Ole — Immigrant Culture · 2026"/><rect class="b loved" x="26" y="21" width="10" height="10" rx="2" data-b="Spring Blend — Ceremony · 2026 · loved"/><rect class="b nope" x="39" y="21" width="10" height="10" rx="2" data-b="Fluffy Pillows — Proud Mary · 2026 · nope · decaf"/><rect class="b loved" x="52" y="21" width="10" height="10" rx="2" data-b="Climate Project — Ceremony · 2026 · loved"/><rect class="b loved" x="65" y="21" width="10" height="10" rx="2" data-b="Geisha Chocosombra — Gravel &amp; Grind · 2026 · loved"/><rect class="b nope" x="78" y="21" width="10" height="10" rx="2" data-b="Decaf Honduran — Dublin Roasters · 2026 · nope · decaf"/><rect class="b nope" x="91" y="21" width="10" height="10" rx="2" data-b="Shaitani — Ghost · 2026 · nope"/><rect class="b" x="104" y="21" width="10" height="10" rx="2" data-b="Thesis — Ceremony · 2026"/><rect class="b nope" x="117" y="21" width="10" height="10" rx="2" data-b="La Jarjacha — Ghost · 2026 · nope"/><rect class="b" x="130" y="21" width="10" height="10" rx="2" data-b="Decaf Monkaaba — Ilse · 2026 · decaf"/><rect class="b loved" x="143" y="21" width="10" height="10" rx="2" data-b="Summer Blend — Ceremony · 2026 · loved"/><rect class="b" x="156" y="21" width="10" height="10" rx="2" data-b="El Nevado Decaf — Hex Coffee · 2026 · decaf"/><rect class="b loved" x="169" y="21" width="10" height="10" rx="2" data-b="Finca El Sendero — Commonplace Coffee · 2026 · loved"/><rect class="b" x="182" y="21" width="10" height="10" rx="2" data-b="Mason Bday Gesha Trio — Luminous · 2026"/><rect class="b loved" x="195" y="21" width="10" height="10" rx="2" data-b="Ethiopia Yirgacheffe Chelbesa — Ceremony · 2026 · loved"/><rect class="b" x="208" y="21" width="10" height="10" rx="2" data-b="Edinson Argote — Reprise Coffee Roasters · 2026"/><rect class="b" x="221" y="21" width="10" height="10" rx="2" data-b="Long Play — Verve Coffee · 2026 · decaf"/><rect class="b nope" x="234" y="21" width="10" height="10" rx="2" data-b="Warm &amp; Fuzzy — Proud Mary · 2026 · nope"/><rect class="b loved" x="247" y="21" width="10" height="10" rx="2" data-b="El Injerto Gesha — Equator Coffees · 2026 · loved"/><rect class="b nope" x="260" y="21" width="10" height="10" rx="2" data-b="Pink Bourbon Colombia — Luminous · 2026 · nope"/><rect class="b" x="273" y="21" width="10" height="10" rx="2" data-b="Halo Beriti — SQ1 Coffee Roasters · 2026"/><rect class="b loved" x="286" y="21" width="10" height="10" rx="2" data-b="Destroyer — Ceremony · 2026 · loved"/><rect class="b" x="299" y="21" width="10" height="10" rx="2" data-b="Kalico Red Bourbon — Equator Coffees · Sep 2026 · decaf"/><rect class="b" x="312" y="21" width="10" height="10" rx="2" data-b="Slow Motion — Counter Culture Coffee · Oct 2026 · decaf"/><rect class="b loved" x="325" y="21" width="10" height="10" rx="2" data-b="Goro Sorted — Regalia · Oct 2026 · loved"/><rect class="b" x="338" y="21" width="10" height="10" rx="2" data-b="Mystery Halloween Coffee - Light — Counter Culture Coffee · Oct 2026"/><rect class="b" x="351" y="21" width="10" height="10" rx="2" data-b="Mystery Halloween Coffee - Dark — Counter Culture Coffee · Oct 2026"/><rect class="b nope" x="364" y="21" width="10" height="10" rx="2" data-b="Decaf Shakeout — Equator Coffees · Oct 2026 · nope · decaf"/><rect class="b nope" x="377" y="21" width="10" height="10" rx="2" data-b="Organic Decaf Coffee — Rise Up Roasters · Oct 2026 · nope · decaf"/><rect class="b loved" x="390" y="21" width="10" height="10" rx="2" data-b="La Marquesa Anaerobic Washed — Equator Coffees · Nov 2026 · loved"/><rect class="b loved" x="403" y="21" width="10" height="10" rx="2" data-b="Goro Site — Regalia · Nov 2026 · loved"/><rect class="b loved" x="416" y="21" width="10" height="10" rx="2" data-b="Las Flores Thermal Shock — Equator Coffees · Nov 2026 · loved"/><rect class="b" x="429" y="21" width="10" height="10" rx="2" data-b="Fall Annuals 2026 — Ceremony · Nov 2026"/><rect class="b" x="442" y="21" width="10" height="10" rx="2" data-b="Diego Bermudez M03 — Black &amp; White · Dec 2026"/><rect class="b loved" x="455" y="21" width="10" height="10" rx="2" data-b="Ellipse — Small Planes Coffee · Dec 2026 · loved"/><rect class="b nope" x="468" y="21" width="10" height="10" rx="2" data-b="Cadefihuila — George Howell Coffee · Dec 2026 · nope · decaf" data-n="Liked from Cometeer, couldn’t get it to brew tasty"/><rect class="b" x="481" y="21" width="10" height="10" rx="2" data-b="Idido — Counter Culture Coffee · Dec 2026"/><rect class="b nope" x="494" y="21" width="10" height="10" rx="2" data-b="Sweet Kept Secret — Paix · Dec 2026 · nope"/><rect class="b nope" x="507" y="21" width="10" height="10" rx="2" data-b="Even Keel - Half-Caff — Counter Culture Coffee · Dec 2026 · nope" data-n="Could not get this to brew right"/></svg>
-        <svg class="mosaic narrow" viewBox="0 0 309 49" role="img" preserveAspectRatio="xMinYMin meet" aria-label="One square per bag of coffee, grouped by year from 2026 at the top down to 2026. Loved bags are picked out in metallic gold; bags that missed are hollow outlines. Select any square for the coffee, roaster, and date."><text class="yr" x="0" y="15">2026</text><text class="yn" x="309" y="15" text-anchor="end">40 bags</text><rect class="b loved" x="0" y="21" width="10" height="10" rx="2"/><rect class="b" x="13" y="21" width="10" height="10" rx="2"/><rect class="b loved" x="26" y="21" width="10" height="10" rx="2"/><rect class="b nope" x="39" y="21" width="10" height="10" rx="2"/><rect class="b loved" x="52" y="21" width="10" height="10" rx="2"/><rect class="b loved" x="65" y="21" width="10" height="10" rx="2"/><rect class="b nope" x="78" y="21" width="10" height="10" rx="2"/><rect class="b nope" x="91" y="21" width="10" height="10" rx="2"/><rect class="b" x="104" y="21" width="10" height="10" rx="2"/><rect class="b nope" x="117" y="21" width="10" height="10" rx="2"/><rect class="b" x="130" y="21" width="10" height="10" rx="2"/><rect class="b loved" x="143" y="21" width="10" height="10" rx="2"/><rect class="b" x="156" y="21" width="10" height="10" rx="2"/><rect class="b loved" x="169" y="21" width="10" height="10" rx="2"/><rect class="b" x="182" y="21" width="10" height="10" rx="2"/><rect class="b loved" x="195" y="21" width="10" height="10" rx="2"/><rect class="b" x="208" y="21" width="10" height="10" rx="2"/><rect class="b" x="221" y="21" width="10" height="10" rx="2"/><rect class="b nope" x="234" y="21" width="10" height="10" rx="2"/><rect class="b loved" x="247" y="21" width="10" height="10" rx="2"/><rect class="b nope" x="260" y="21" width="10" height="10" rx="2"/><rect class="b" x="273" y="21" width="10" height="10" rx="2"/><rect class="b loved" x="286" y="21" width="10" height="10" rx="2"/><rect class="b" x="299" y="21" width="10" height="10" rx="2"/><rect class="b" x="0" y="34" width="10" height="10" rx="2"/><rect class="b loved" x="13" y="34" width="10" height="10" rx="2"/><rect class="b" x="26" y="34" width="10" height="10" rx="2"/><rect class="b" x="39" y="34" width="10" height="10" rx="2"/><rect class="b nope" x="52" y="34" width="10" height="10" rx="2"/><rect class="b nope" x="65" y="34" width="10" height="10" rx="2"/><rect class="b loved" x="78" y="34" width="10" height="10" rx="2"/><rect class="b loved" x="91" y="34" width="10" height="10" rx="2"/><rect class="b loved" x="104" y="34" width="10" height="10" rx="2"/><rect class="b" x="117" y="34" width="10" height="10" rx="2"/><rect class="b" x="130" y="34" width="10" height="10" rx="2"/><rect class="b loved" x="143" y="34" width="10" height="10" rx="2"/><rect class="b nope" x="156" y="34" width="10" height="10" rx="2"/><rect class="b" x="169" y="34" width="10" height="10" rx="2"/><rect class="b nope" x="182" y="34" width="10" height="10" rx="2"/><rect class="b nope" x="195" y="34" width="10" height="10" rx="2"/></svg>
-        <p class="hint">Click or tap a square for the coffee, roaster, and date.</p>
-      </section>
-
-      <!-- Readout bar. Selecting a square prints its bag here, on desktop and
-           touch alike; hidden until something is selected. -->
-      <p class="readout" id="readout" role="status" aria-live="polite">
-        <span><span id="readout-text"></span><span class="notes" id="readout-notes"></span></span>
-      </p>
-
-      <section class="list-view" id="loved" aria-label="Loved bags by year">
-        <div class="ygroup"><h2>2026<span class="yn">14 of 40 bags</span></h2><ul><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Decaf El Vergel Pink Bourbon</span><span class="a">Equator Coffees · decaf</span></span><span class="m"></span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Spring Blend</span><span class="a">Ceremony</span></span><span class="m"></span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Climate Project</span><span class="a">Ceremony</span></span><span class="m"></span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Geisha Chocosombra</span><span class="a">Gravel &amp; Grind</span></span><span class="m"></span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Summer Blend</span><span class="a">Ceremony</span></span><span class="m"></span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Finca El Sendero</span><span class="a">Commonplace Coffee</span></span><span class="m"></span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Ethiopia Yirgacheffe Chelbesa</span><span class="a">Ceremony</span></span><span class="m"></span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">El Injerto Gesha</span><span class="a">Equator Coffees</span></span><span class="m"></span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Destroyer</span><span class="a">Ceremony</span></span><span class="m"></span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Goro Sorted</span><span class="a">Regalia</span></span><span class="m">Oct</span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">La Marquesa Anaerobic Washed</span><span class="a">Equator Coffees</span></span><span class="m">Nov</span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Goro Site</span><span class="a">Regalia</span></span><span class="m">Nov</span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Las Flores Thermal Shock</span><span class="a">Equator Coffees</span></span><span class="m">Nov</span></li><li><span class="bullet" aria-hidden="true"></span><span class="txt"><span class="t">Ellipse</span><span class="a">Small Planes Coffee</span></span><span class="m">Dec</span></li></ul></div>
-      </section>
-
-      <footer>Last bag: Dec 2026</footer>
-    </main>
+        <h2 id="showing" role="status"></h2>
+        <div class="ledger" data-view="loved">
+          <details open>
+            <summary><h3 class="display">2026</h3><span class="n">40</span></summary>
+            <ul>
+              <li data-r="nope"><span class="mo">Dec</span><span><span class="t">Even Keel - Half-Caff</span><span class="a">Counter Culture Coffee<span class="rate"> · nope</span></span><span class="note">Could not get this to brew right</span></span></li>
+              <li data-r="nope"><span class="mo">Dec</span><span><span class="t">Sweet Kept Secret</span><span class="a">Paix<span class="rate"> · nope</span></span></span></li>
+              <li data-r="ok"><span class="mo">Dec</span><span><span class="t">Idido</span><span class="a">Counter Culture Coffee<span class="rate"> · ok</span></span></span></li>
+              <li data-r="nope"><span class="mo">Dec</span><span><span class="t">Cadefihuila</span><span class="a">George Howell Coffee · decaf<span class="rate"> · nope</span></span><span class="note">Liked from Cometeer, couldn’t get it to brew tasty</span></span></li>
+              <li data-r="loved"><span class="mo">Dec</span><span><span class="t">Ellipse<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Small Planes Coffee</span></span></li>
+              <li data-r="ok"><span class="mo">Dec</span><span><span class="t">Diego Bermudez M03</span><span class="a">Black &amp; White<span class="rate"> · ok</span></span></span></li>
+              <li data-r="ok"><span class="mo">Nov</span><span><span class="t">Fall Annuals 2026</span><span class="a">Ceremony<span class="rate"> · ok</span></span></span></li>
+              <li data-r="loved"><span class="mo">Nov</span><span><span class="t">Las Flores Thermal Shock<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Equator Coffees</span></span></li>
+              <li data-r="loved"><span class="mo">Nov</span><span><span class="t">Goro Site<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Regalia</span></span></li>
+              <li data-r="loved"><span class="mo">Nov</span><span><span class="t">La Marquesa Anaerobic Washed<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Equator Coffees</span></span></li>
+              <li data-r="nope"><span class="mo">Oct</span><span><span class="t">Organic Decaf Coffee</span><span class="a">Rise Up Roasters · decaf<span class="rate"> · nope</span></span></span></li>
+              <li data-r="nope"><span class="mo">Oct</span><span><span class="t">Decaf Shakeout</span><span class="a">Equator Coffees · decaf<span class="rate"> · nope</span></span></span></li>
+              <li data-r="ok"><span class="mo">Oct</span><span><span class="t">Mystery Halloween Coffee - Dark</span><span class="a">Counter Culture Coffee<span class="rate"> · ok</span></span></span></li>
+              <li data-r="ok"><span class="mo">Oct</span><span><span class="t">Mystery Halloween Coffee - Light</span><span class="a">Counter Culture Coffee<span class="rate"> · ok</span></span></span></li>
+              <li data-r="loved"><span class="mo">Oct</span><span><span class="t">Goro Sorted<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Regalia</span></span></li>
+              <li data-r="ok"><span class="mo">Oct</span><span><span class="t">Slow Motion</span><span class="a">Counter Culture Coffee · decaf<span class="rate"> · ok</span></span></span></li>
+              <li data-r="ok"><span class="mo">Sep</span><span><span class="t">Kalico Red Bourbon</span><span class="a">Equator Coffees · decaf<span class="rate"> · ok</span></span></span></li>
+              <li data-r="loved"><span class="mo"></span><span><span class="t">Destroyer<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Ceremony</span></span></li>
+              <li data-r="ok"><span class="mo"></span><span><span class="t">Halo Beriti</span><span class="a">SQ1 Coffee Roasters<span class="rate"> · ok</span></span></span></li>
+              <li data-r="nope"><span class="mo"></span><span><span class="t">Pink Bourbon Colombia</span><span class="a">Luminous<span class="rate"> · nope</span></span></span></li>
+              <li data-r="loved"><span class="mo"></span><span><span class="t">El Injerto Gesha<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Equator Coffees</span></span></li>
+              <li data-r="nope"><span class="mo"></span><span><span class="t">Warm &amp; Fuzzy</span><span class="a">Proud Mary<span class="rate"> · nope</span></span></span></li>
+              <li data-r="ok"><span class="mo"></span><span><span class="t">Long Play</span><span class="a">Verve Coffee · decaf<span class="rate"> · ok</span></span></span></li>
+              <li data-r="ok"><span class="mo"></span><span><span class="t">Edinson Argote</span><span class="a">Reprise Coffee Roasters<span class="rate"> · ok</span></span></span></li>
+              <li data-r="loved"><span class="mo"></span><span><span class="t">Ethiopia Yirgacheffe Chelbesa<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Ceremony</span></span></li>
+              <li data-r="ok"><span class="mo"></span><span><span class="t">Mason Bday Gesha Trio</span><span class="a">Luminous<span class="rate"> · ok</span></span></span></li>
+              <li data-r="loved"><span class="mo"></span><span><span class="t">Finca El Sendero<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Commonplace Coffee</span></span></li>
+              <li data-r="ok"><span class="mo"></span><span><span class="t">El Nevado Decaf</span><span class="a">Hex Coffee · decaf<span class="rate"> · ok</span></span></span></li>
+              <li data-r="loved"><span class="mo"></span><span><span class="t">Summer Blend<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Ceremony</span></span></li>
+              <li data-r="ok"><span class="mo"></span><span><span class="t">Decaf Monkaaba</span><span class="a">Ilse · decaf<span class="rate"> · ok</span></span></span></li>
+              <li data-r="nope"><span class="mo"></span><span><span class="t">La Jarjacha</span><span class="a">Ghost<span class="rate"> · nope</span></span></span></li>
+              <li data-r="ok"><span class="mo"></span><span><span class="t">Thesis</span><span class="a">Ceremony<span class="rate"> · ok</span></span></span></li>
+              <li data-r="nope"><span class="mo"></span><span><span class="t">Shaitani</span><span class="a">Ghost<span class="rate"> · nope</span></span></span></li>
+              <li data-r="nope"><span class="mo"></span><span><span class="t">Decaf Honduran</span><span class="a">Dublin Roasters · decaf<span class="rate"> · nope</span></span></span></li>
+              <li data-r="loved"><span class="mo"></span><span><span class="t">Geisha Chocosombra<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Gravel &amp; Grind</span></span></li>
+              <li data-r="loved"><span class="mo"></span><span><span class="t">Climate Project<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Ceremony</span></span></li>
+              <li data-r="nope"><span class="mo"></span><span><span class="t">Fluffy Pillows</span><span class="a">Proud Mary · decaf<span class="rate"> · nope</span></span></span></li>
+              <li data-r="loved"><span class="mo"></span><span><span class="t">Spring Blend<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Ceremony</span></span></li>
+              <li data-r="ok"><span class="mo"></span><span><span class="t">Ole</span><span class="a">Immigrant Culture<span class="rate"> · ok</span></span></span></li>
+              <li data-r="loved"><span class="mo"></span><span><span class="t">Decaf El Vergel Pink Bourbon<span class="star" role="img" aria-label="loved">★</span></span><span class="a">Equator Coffees · decaf</span></span></li>
+            </ul>
+          </details>
+          <button type="button" class="more"></button>
+        </div>
+      </main>
+    </div>
 
     <script>
       /* The theme itself is applied by the inline script in <head>; this only
@@ -653,14 +514,20 @@
       ;(function () {
         var root = document.documentElement
         var btn = document.getElementById('theme-toggle')
-        function isLight() { return root.getAttribute('data-theme') === 'light' }
+
+        function isLight() {
+          return root.getAttribute('data-theme') === 'light'
+        }
+
         function label() {
           btn.setAttribute(
             'aria-label',
             isLight() ? 'Switch to dark mode' : 'Switch to light mode'
           )
         }
+
         label()
+
         btn.addEventListener('click', function () {
           var next = isLight() ? 'dark' : 'light'
           if (next === 'light') {
@@ -668,68 +535,62 @@
           } else {
             root.removeAttribute('data-theme')
           }
-          try { localStorage.setItem('theme', next) } catch (e) {}
+          try {
+            localStorage.setItem('theme', next)
+          } catch (e) {
+            /* no persistence available */
+          }
           label()
         })
       })()
+    </script>
 
-      /* Readout. Selecting a square prints its bag into the bar at the bottom
-         -- the same interaction on desktop and touch, rather than a native
-         hover tooltip the phone could never reach.
-
-         Only the wide layout carries data-b (and data-n) labels. Both layouts
-         emit the same bags in the same order, so a narrow square is looked up
-         in the (hidden but present) wide layout at the same index. */
+    <script>
+      /* Which bags are listed: one rating (loved to begin with) or all of them.
+         Every row is already in the page. */
       ;(function () {
-        var wide = document.querySelector('svg.wide')
-        var narrow = document.querySelector('svg.narrow')
-        var out = document.getElementById('readout')
-        var text = document.getElementById('readout-text')
-        var notes = document.getElementById('readout-notes')
-        if (!wide || !out || !text) return
+        var ledger = document.querySelector('.ledger')
+        var heading = document.getElementById('showing')
+        var more = ledger.querySelector('.more')
+        var groups = Array.from(document.querySelectorAll('.groups button'))
+        var years = Array.from(ledger.querySelectorAll('details'))
+        var total = ledger.querySelectorAll('li').length
+        var last = ledger.dataset.view
 
-        var wideRects = wide.getElementsByTagName('rect')
-        var selected = null
-
-        function clear() {
-          if (selected) selected.classList.remove('sel')
-          selected = null
-          out.classList.remove('show')
-          text.textContent = ''
-          notes.textContent = ''
-        }
-
-        /* the wide square holding this bag's labels */
-        function labelled(rect, svg) {
-          if (rect.hasAttribute('data-b')) return rect
-          var i = Array.prototype.indexOf.call(svg.getElementsByTagName('rect'), rect)
-          return wideRects[i] || null
-        }
-
-        function wire(svg) {
-          if (!svg) return
-          svg.addEventListener('click', function (e) {
-            var rect = e.target.closest ? e.target.closest('rect') : null
-            if (!rect) return clear() // clicking the gutter dismisses
-
-            var src = labelled(rect, svg)
-            if (!src) return clear()
-
-            if (selected) selected.classList.remove('sel')
-            rect.classList.add('sel')
-            selected = rect
-            text.textContent = src.getAttribute('data-b')
-            notes.textContent = src.getAttribute('data-n') || ''
-            out.classList.add('show')
+        function show(view) {
+          var n = 0
+          var newest = null
+          ledger.dataset.view = view
+          years.forEach(function (year) {
+            var here = 0
+            year.querySelectorAll('li').forEach(function (r) {
+              r.hidden = view !== 'all' && r.dataset.r !== view
+              if (!r.hidden) here++
+            })
+            year.hidden = !here
+            year.querySelector('.n').textContent = here
+            if (here && !newest) newest = year
+            n += here
           })
+          if (newest) newest.open = true
+          groups.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.dataset.r === view)
+          })
+          heading.textContent = view === 'all' ? 'All ' + n + ' bags' : n + ' ' + view
+          more.textContent =
+            view === 'all' ? 'Back to one group' : 'Show all ' + total
         }
 
-        wire(wide)
-        wire(narrow)
-
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') clear()
+        groups.forEach(function (b) {
+          b.addEventListener('click', function () {
+            last = b.dataset.r
+            show(last)
+          })
         })
+        more.addEventListener('click', function () {
+          show(ledger.dataset.view === 'all' ? last : 'all')
+        })
+        show(last)
       })()
     </script>
   </body>
