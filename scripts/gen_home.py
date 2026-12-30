@@ -177,6 +177,10 @@ CSS = gen_workouts.MONTH_CSS + gen_coffee.BEAN_CSS + """
         color: var(--muted);
       }
 
+      .two + .cap {
+        margin-top: 0.625rem;
+      }
+
       .bags {
         display: grid;
         gap: 0.625rem;
@@ -224,7 +228,8 @@ def fitness():
     return card("/workouts/", "Fitness", len(workouts), "workouts",
                 f"""<div class="two">
               {months}
-            </div>""")
+            </div>
+            <p class="cap">Latest workouts</p>""")
 
 
 def reading():
