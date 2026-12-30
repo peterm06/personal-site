@@ -1,7 +1,7 @@
 name: Check generated pages
 
-# workouts/, reading/ and coffee/index.html are built from data/ by the
-# scripts in scripts/. Fail if a PR changes the data or a generator without
+# index.html and workouts/, reading/ and coffee/index.html are built from data/
+# by the scripts in scripts/. The homepage is rebuilt by each of the others. Fail if a PR changes the data or a generator without
 # committing the regenerated page.
 
 on:
@@ -22,8 +22,8 @@ jobs:
       - run: python3 scripts/gen_coffee.py
       - name: Fail if a generated page is out of date
         run: |
-          if ! git diff --quiet -- workouts/index.html reading/index.html coffee/index.html; then
-            git diff --stat -- workouts/index.html reading/index.html coffee/index.html
+          if ! git diff --quiet -- index.html workouts/index.html reading/index.html coffee/index.html; then
+            git diff --stat -- index.html workouts/index.html reading/index.html coffee/index.html
             echo '::error::Generated pages are out of date. Run python3 scripts/gen_workouts.py, python3 scripts/gen_reading.py and python3 scripts/gen_coffee.py, then commit the result.'
             exit 1
           fi

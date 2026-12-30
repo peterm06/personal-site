@@ -30,32 +30,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --ink: #0f1218; /* near-black with an indigo undertone */
-        --paper: #e9ebee; /* primary text */
-        --muted: #8f98a3; /* secondary text */
-        --hairline: #232a34; /* dividers */
-        --jade: #4cc8a3; /* plumage sheen, stop 1 */
-        --sky: #5aa8e8; /* stop 2 */
-        --indigo: #7b83ea; /* stop 3 */
-        --violet: #a982e3; /* stop 4 */
-        --sheen-edge: var(--paper); /* gradient endpoints on the name */
+        --bg: #121130; /* page background */
+        --ink: #eceeff; /* primary text */
+        --muted: #a5a8d8; /* secondary text */
+        --hair: #33335f; /* dividers */
+        --gold: #f8bc24; /* five-star books, loved coffee */
+        --otf: #ff7657; /* Orangetheory */
+        --cp: #7c93ff; /* CorePower */
+        --empty: #25254f; /* a day off */
       }
 
       [data-theme='light'] {
-        --ink: #f2f3f5; /* cool daylight paper */
-        --paper: #1a2028; /* ink text */
-        --muted: #5c6672;
-        --hairline: #d6dae0;
-        --jade: #1f9a78; /* sheen hues deepened for contrast */
-        --sky: #2f7fc4;
-        --indigo: #5560cf;
-        --violet: #7e58c4;
-        --sheen-edge: #1a2028;
+        --bg: #e9edfc;
+        --ink: #1a1947;
+        --muted: #545586;
+        --hair: #c3cbef;
+        --gold: #e8a200;
+        --otf: #e0402a;
+        --cp: #2f4be0;
+        --empty: #d3daf6;
       }
 
       /* --- Cross-document view transitions ---
@@ -91,12 +89,12 @@
         display: grid;
         justify-items: center; /* horizontal centering only */
         align-content: start; /* anchor to the top */
-        background: var(--ink);
-        color: var(--paper);
-        font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
-        font-size: 1.0625rem;
-        line-height: 1.6;
-        padding: clamp(4rem, 14vh, 8rem) 1.5rem 3rem;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Figtree', system-ui, sans-serif;
+        font-size: 1rem;
+        line-height: 1.45;
+        padding: 1rem 1.5rem 3rem;
         transition:
           background 240ms ease,
           color 240ms ease;
@@ -104,7 +102,7 @@
 
       main {
         width: 100%;
-        max-width: 30rem;
+        max-width: 32rem;
         display: grid;
       }
 
@@ -113,26 +111,34 @@
         justify-items: center;
       }
 
-      .eyebrow {
-        text-align: left;
-        justify-self: start;
-        color: var(--muted);
-        font-size: 0.875rem;
-        letter-spacing: 0.02em;
+      .top {
+        justify-self: stretch;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 2.75rem;
       }
 
-      .eyebrow a {
+      .back {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        font-size: 0.9375rem;
         color: var(--muted);
         text-decoration: none;
-        border-bottom: 1px solid var(--hairline);
       }
 
-      .eyebrow a:hover,
-      .eyebrow a:focus-visible {
-        color: var(--paper);
+      .back:hover {
+        text-decoration: underline;
       }
 
-      /* --- The 404, drawn in the same squares as /workouts and /reading ---
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      /* --- The 404, drawn in the same squares as /workouts ---
          19 x 9 cells: three 5 x 7 digits with one-square gutters. One square of
          the last 4 is missing; it is the stray drifting underneath. Squares
          shrink on narrow screens so the grid never scrolls sideways. */
@@ -149,23 +155,19 @@
       .stray {
         width: var(--sq);
         height: var(--sq);
-        border-radius: 3px;
-        background: var(--hairline);
+        background: var(--empty);
       }
 
-      /* one hue per column band, left to right along the accent ramp */
-      .grid i.j {
-        background: var(--jade);
+      /* one colour per digit */
+      .grid i.a {
+        background: var(--otf);
       }
-      .grid i.s {
-        background: var(--sky);
+      .grid i.b {
+        background: var(--gold);
       }
-      .grid i.i {
-        background: var(--indigo);
-      }
-      .grid i.v,
+      .grid i.c,
       .stray {
-        background: var(--violet);
+        background: var(--cp);
       }
 
       .grid i.gone {
@@ -216,10 +218,11 @@
 
       h1 {
         margin-top: 1.25rem;
-        font-family: 'Fraunces', serif;
-        font-weight: 500;
-        font-size: clamp(1.75rem, 6vw, 2.1rem);
-        line-height: 1.25;
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-weight: 800;
+        font-size: 2.25rem;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
         text-wrap: balance;
       }
 
@@ -232,79 +235,37 @@
       .home {
         margin-top: 2rem;
         display: inline-flex;
-        align-items: baseline;
-        gap: 0.55rem;
-        font-family: 'Fraunces', serif;
-        font-weight: 500;
-        font-size: 1.2rem;
-        color: var(--paper);
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0 1.25rem;
+        border: 1.5px solid var(--ink);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--ink);
         text-decoration: none;
-        transition: color 160ms ease;
       }
 
-      .home .arrow {
-        font-family: 'Atkinson Hyperlegible', sans-serif;
-        font-size: 1rem;
-        color: var(--muted);
-        transition:
-          transform 160ms ease,
-          color 160ms ease;
-      }
-
-      .home:hover,
-      .home:focus-visible,
-      .home:hover .arrow,
-      .home:focus-visible .arrow {
-        color: var(--sky);
-      }
-
-      .home:hover .arrow,
-      .home:focus-visible .arrow {
-        transform: translateX(4px);
-      }
-
-      .home:focus-visible {
-        outline: 2px solid var(--sky);
-        outline-offset: 4px;
-        border-radius: 2px;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .home:hover .arrow,
-        .home:focus-visible .arrow {
-          transform: none;
-        }
+      .home:hover {
+        text-decoration: underline;
       }
 
       /* --- Theme toggle --- */
       #theme-toggle {
-        position: fixed;
-        top: 1.25rem;
-        right: 1.25rem;
-        width: 2.5rem;
-        height: 2.5rem;
-        view-transition-name: theme-toggle; /* stays put across navigations */
+        /* the icon, not its larger tap target, lines up with the column */
+        margin: 0 -0.8125rem 0 auto;
+        width: 2.75rem;
+        height: 2.75rem;
         display: grid;
         place-items: center;
-        background: transparent;
-        border: 1px solid var(--hairline);
-        border-radius: 50%;
         color: var(--muted);
+        background: none;
+        border: 0;
         cursor: pointer;
-        transition:
-          color 160ms ease,
-          border-color 160ms ease;
+        view-transition-name: theme-toggle; /* stays put across navigations */
       }
 
-      #theme-toggle:hover,
-      #theme-toggle:focus-visible {
-        color: var(--paper);
-        border-color: var(--muted);
-      }
-
-      #theme-toggle:focus-visible {
-        outline: 2px solid var(--indigo);
-        outline-offset: 3px;
+      #theme-toggle:hover {
+        color: var(--ink);
       }
 
       #theme-toggle svg {
@@ -313,17 +274,12 @@
       }
 
       /* show the icon of the theme you'd switch to */
-      #theme-toggle .sun {
-        display: none;
-      }
-      #theme-toggle .moon {
-        display: block;
-      }
+      #theme-toggle .moon,
       [data-theme='light'] #theme-toggle .sun {
-        display: block;
+        display: none;
       }
       [data-theme='light'] #theme-toggle .moon {
-        display: none;
+        display: block;
       }
     </style>
     <script>
@@ -349,50 +305,32 @@
     </script>
   </head>
   <body>
-    <button id="theme-toggle" type="button" aria-label="Switch to light mode">
-      <!-- sun: shown in light mode (click to go dark) -->
-      <svg
-        class="sun"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="4" />
-        <path
-          d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-        />
-      </svg>
-      <!-- moon: shown in dark mode (click to go light) -->
-      <svg
-        class="moon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-      </svg>
-    </button>
-
     <main>
-      <p class="eyebrow"><a href="/">&larr; Peter Miller</a></p>
+      <header class="top">
+        <a class="back" href="/">&larr; Peter Miller</a>
+        <button id="theme-toggle" type="button" aria-label="Switch to light mode">
+          <!-- sun: shown in dark mode (click to go light) -->
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <!-- moon: shown in light mode (click to go dark) -->
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+      </header>
 
       <div class="grid" role="img" aria-label="404, drawn in squares, with one square missing">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          <i></i><i></i><i></i><i></i><i class="j"></i><i></i><i></i><i></i><i class="s"></i><i class="i"></i><i class="i"></i><i></i><i></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i>
-          <i></i><i></i><i></i><i class="j"></i><i class="j"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="i"></i><i></i><i></i><i></i><i class="v"></i><i class="v"></i><i></i><i></i>
-          <i></i><i></i><i class="j"></i><i></i><i class="j"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="i"></i><i></i><i></i><i class="v"></i><i></i><i class="v"></i><i></i><i></i>
-          <i></i><i class="j"></i><i></i><i></i><i class="j"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="i"></i><i></i><i class="v"></i><i></i><i></i><i class="v"></i><i></i><i></i>
-          <i></i><i class="j"></i><i class="j"></i><i class="j"></i><i class="j"></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="i"></i><i></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="gone"></i><i class="v"></i><i></i>
-          <i></i><i></i><i></i><i></i><i class="j"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="i"></i><i></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i>
-          <i></i><i></i><i></i><i></i><i class="j"></i><i></i><i></i><i></i><i class="s"></i><i class="i"></i><i class="i"></i><i></i><i></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i>
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i></i><i></i><i class="a"></i><i class="a"></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i class="c"></i><i class="c"></i><i></i><i></i>
+        <i></i><i></i><i class="a"></i><i></i><i class="a"></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i></i><i></i><i class="c"></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i class="a"></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i></i><i class="c"></i><i></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="gone"></i><i class="c"></i><i></i>
+        <i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
       <div class="lane" aria-hidden="true"><span class="stray"></span></div>
 
@@ -401,11 +339,7 @@
         Nothing lives at this address. It may have moved, or it never existed.
       </p>
 
-      <a class="home" href="/"
-        >Back to the homepage<span class="arrow" aria-hidden="true"
-          >&rarr;</span
-        ></a
-      >
+      <a class="home" href="/">Back to the homepage</a>
     </main>
 
 
